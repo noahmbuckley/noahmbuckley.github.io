@@ -1,0 +1,8 @@
+task       : disaster-date-blind-50 (staged, not registered in tasks.json)
+script     : disaster/validation/DIS-DATE_stage_2026-12-26/01_draw_and_build.R
+built      : 2026-12-26 11:52
+population : 1777 events, date_source == llm_stated_date in disaster/data/processed/dates/dates_consolidated.Rdata
+dates md5  : 79ae28d5f7ae993935e52168f6372b6e
+evidence   : event_evidence.pre_d69_20260929.jsonl md5 7fc981735b6c15f4b7d293f82eecd88e
+sample     : simple random, 50 without replacement, seed 20261227 ; card order = draw order
+items md5  : f1f724817be3c8771282a614d0970c7b

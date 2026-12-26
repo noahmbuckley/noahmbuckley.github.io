@@ -1,0 +1,107 @@
+{
+  "task_id": "disaster-date-blind-50",
+  "name": "Disaster event dates: blind check (50)",
+  "version": "2026-12-26",
+  "id_field": "item_id",
+  "hide_empty": true,
+  "start": "You see one accident or disaster from the FPP monthly digest and news texts about it. Question: what day did the event itself happen (first day if it lasted several)? Type it as YYYY-MM-DD, then say how clear the card is. It is not the court date, inspection, anniversary or publication date. Work from the card; no searching. \"Can't tell\" is a real answer.",
+  "instructions": "If a text says \"yesterday\" or \"on Sunday\", count from its publication date. Only roughly: you can place the day within a few days; type your best day. Can't tell: leave the date empty. Different incident: the texts are not about the digest entry; leave the date empty.",
+  "display": [
+    {
+      "field": "card_label",
+      "label": "card",
+      "format": "tag"
+    },
+    {
+      "field": "region",
+      "label": "region",
+      "format": "compact"
+    },
+    {
+      "field": "fpp_month",
+      "label": "digest month",
+      "format": "compact"
+    },
+    {
+      "field": "fpp_text",
+      "label": "digest entry (FPP)",
+      "format": "longtext"
+    },
+    {
+      "field": "news_1",
+      "label": "news text 1",
+      "format": "longtext"
+    },
+    {
+      "field": "url_1",
+      "label": "original 1",
+      "format": "link"
+    },
+    {
+      "field": "news_2",
+      "label": "news text 2",
+      "format": "longtext"
+    },
+    {
+      "field": "url_2",
+      "label": "original 2",
+      "format": "link"
+    },
+    {
+      "field": "news_3",
+      "label": "news text 3",
+      "format": "longtext"
+    },
+    {
+      "field": "url_3",
+      "label": "original 3",
+      "format": "link"
+    }
+  ],
+  "validation": [
+    {
+      "field": "event_date",
+      "label": "From this card, what day did the event itself happen? (YYYY-MM-DD)",
+      "type": "text",
+      "placeholder": "YYYY-MM-DD"
+    },
+    {
+      "field": "day_status",
+      "label": "How clear is it?",
+      "type": "enum",
+      "required": true,
+      "options": [
+        {
+          "value": "clear",
+          "label": "Day is clear from the card",
+          "key": "1",
+          "tone": "good"
+        },
+        {
+          "value": "rough",
+          "label": "Only roughly (within a few days)",
+          "key": "2",
+          "tone": "warn"
+        },
+        {
+          "value": "cant_tell",
+          "label": "Can't tell from the card",
+          "key": "3",
+          "tone": "neutral"
+        },
+        {
+          "value": "different_incident",
+          "label": "These texts are about a different incident",
+          "key": "4",
+          "tone": "bad"
+        }
+      ]
+    },
+    {
+      "field": "notes",
+      "label": "Notes (optional)",
+      "type": "textarea",
+      "placeholder": "optional"
+    }
+  ]
+}

@@ -10,6 +10,15 @@
       "schema_url": "data/disaster-core-150/schema.json",
       "items_url": "data/disaster-core-150/items.json",
       "tier": "core"
+    },
+    {
+      "id": "disaster-date-blind-50",
+      "name": "2 · Disaster dates: what day did it happen? (50 cards, ~45 min)",
+      "project": "disaster",
+      "description": "One disaster per card with the news items about it. Type the day the event itself happened and say how clear that is from the card. No searching. Random order: stop anywhere, 20 at a time is fine.",
+      "schema_url": "data/disaster-date-blind-50/schema.json",
+      "items_url": "data/disaster-date-blind-50/items.json",
+      "tier": "core"
     }
   ]
 }
