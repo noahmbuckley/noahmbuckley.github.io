@@ -1,0 +1,224 @@
+{
+ "task_id": "arrests-core-80",
+ "name": "Arrests: blind random sample of reports (80 cards)",
+ "version": "2026-12-26",
+ "id_field": "item_id",
+ "hide_empty": true,
+ "start": "One report about Russia. Judge from this text; no searching.\nOFFICIAL = elected officials, civil servants, police, prosecutors, judges, military officers, and heads or deputy heads of state or municipal institutions (schools, hospitals, state funds) and of state or municipal enterprises (МУП, ГУП). Any level. Former officials count if the case concerns their time in office. Private businessmen do not.\nQ1: what is the report about? A civil suit or asset forfeiture with no criminal case mentioned is 'Neither'.\nQ2 (criminal step only): first public news of THIS case, or a later step of a case already known? A new or additional case against someone already arrested is a new case: 'First news'.\nQ3: is the region shown where the official serves or served?\nSome cards show only a headline; 'can't tell' is a real answer.",
+ "display": [
+  {
+   "field": "source_type",
+   "label": "source",
+   "format": "tag"
+  },
+  {
+   "field": "date",
+   "label": "date",
+   "format": "compact"
+  },
+  {
+   "field": "region",
+   "label": "dataset's region",
+   "format": "compact"
+  },
+  {
+   "field": "report",
+   "label": "report (RU)",
+   "format": "longtext"
+  },
+  {
+   "field": "link",
+   "label": "link",
+   "format": "link"
+  }
+ ],
+ "validation": [
+  {
+   "field": "about",
+   "label": "What is this report about?",
+   "type": "enum",
+   "required": true,
+   "options": [
+    {
+     "value": "criminal",
+     "label": "An official (current or former) facing a criminal-justice step: detention, case opened, charges, trial, sentence",
+     "key": "1",
+     "tone": "good"
+    },
+    {
+     "value": "removal",
+     "label": "An official removed or resigning under pressure, no criminal step mentioned",
+     "key": "2",
+     "tone": "neutral"
+    },
+    {
+     "value": "neither",
+     "label": "Neither (not an official, or no such event)",
+     "key": "3",
+     "tone": "bad"
+    },
+    {
+     "value": "borderline",
+     "label": "Borderline or can't tell",
+     "key": "4",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "first_later",
+   "label": "First public news of the case, or a later step of a case already known?",
+   "type": "enum",
+   "show_if": {
+    "about": [
+     "criminal"
+    ]
+   },
+   "options": [
+    {
+     "value": "first",
+     "label": "First news",
+     "key": "q",
+     "tone": "neutral"
+    },
+    {
+     "value": "later",
+     "label": "A later step of a known case",
+     "key": "w",
+     "tone": "neutral"
+    },
+    {
+     "value": "cant",
+     "label": "Can't tell from the text",
+     "key": "e",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "region_ok",
+   "label": "The dataset places this in the region shown on the card. Is that where the official serves or served?",
+   "type": "enum",
+   "show_if": {
+    "about": [
+     "criminal",
+     "removal"
+    ]
+   },
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes",
+     "key": "a",
+     "tone": "good"
+    },
+    {
+     "value": "no",
+     "label": "No",
+     "key": "s",
+     "tone": "bad"
+    },
+    {
+     "value": "cant",
+     "label": "Can't tell",
+     "key": "d",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "right_region",
+   "label": "If no: which region? (optional)",
+   "type": "text",
+   "show_if": {
+    "about": [
+     "criminal",
+     "removal"
+    ],
+    "region_ok": [
+     "no"
+    ]
+   },
+   "placeholder": ""
+  },
+  {
+   "field": "notes",
+   "label": "Notes (optional)",
+   "type": "textarea",
+   "placeholder": ""
+  }
+ ],
+ "validation_by_variant": {
+  "noregion": [
+   {
+    "field": "about",
+    "label": "What is this report about?",
+    "type": "enum",
+    "required": true,
+    "options": [
+     {
+      "value": "criminal",
+      "label": "An official (current or former) facing a criminal-justice step: detention, case opened, charges, trial, sentence",
+      "key": "1",
+      "tone": "good"
+     },
+     {
+      "value": "removal",
+      "label": "An official removed or resigning under pressure, no criminal step mentioned",
+      "key": "2",
+      "tone": "neutral"
+     },
+     {
+      "value": "neither",
+      "label": "Neither (not an official, or no such event)",
+      "key": "3",
+      "tone": "bad"
+     },
+     {
+      "value": "borderline",
+      "label": "Borderline or can't tell",
+      "key": "4",
+      "tone": "warn"
+     }
+    ]
+   },
+   {
+    "field": "first_later",
+    "label": "First public news of the case, or a later step of a case already known?",
+    "type": "enum",
+    "show_if": {
+     "about": [
+      "criminal"
+     ]
+    },
+    "options": [
+     {
+      "value": "first",
+      "label": "First news",
+      "key": "q",
+      "tone": "neutral"
+     },
+     {
+      "value": "later",
+      "label": "A later step of a known case",
+      "key": "w",
+      "tone": "neutral"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell from the text",
+      "key": "e",
+      "tone": "warn"
+     }
+    ]
+   },
+   {
+    "field": "notes",
+    "label": "Notes (optional)",
+    "type": "textarea",
+    "placeholder": ""
+   }
+  ]
+ },
+ "admin_note": "Rulings ARRRULE-1 (Noah, 2026-12-26, five accepted as proposed) are in the start box; written before any card was coded."
+}

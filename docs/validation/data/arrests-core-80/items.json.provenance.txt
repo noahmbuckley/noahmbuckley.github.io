@@ -1,0 +1,12 @@
+items.json (ARR-CORE, task id arrests-core-80)
+built: 2026-12-26 11:47:42 CST
+script: eventsData/validation/ARR-CORE_stage_2026-12-26/01_build.R (+ 00_fetch_text.R)
+frame: FROZEN_arrests_master_2026-12-26.Rdata md5 337a219764f2c49c1a2eec5f7bce434c rows 49730
+item map: FROZEN_arrests_events_item_map_2026-12-26.csv md5 5c0cbaa9bd4775c4e3d47db2717e60dc rows 49730
+seed: 20261227
+N by source: fpp 14276, shkulev 5224, sledcom 7630, telegram 17211, telegram_h55 5389
+n by source: fpp 15, shkulev 15, sledcom 15, telegram 20, telegram_h55 15
+items: 80  distinct ids: 80
+items.json md5: 647ed05a1f9586338d4315a8d26deaf9
+
+2026-12-26 (later): start box rewritten with Noah's rulings ARRRULE-1; items unchanged. Published to the app (sw v35).

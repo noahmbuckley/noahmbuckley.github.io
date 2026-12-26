@@ -19,6 +19,24 @@
       "schema_url": "data/disaster-date-blind-50/schema.json",
       "items_url": "data/disaster-date-blind-50/items.json",
       "tier": "core"
+    },
+    {
+      "id": "arrests-core-80",
+      "name": "3 · Arrests: is this an official facing a criminal step? (80 cards, ~55 min)",
+      "project": "arrests",
+      "description": "One news report per card. What is it about; if a criminal step, first news of the case or a later step; and is the region right. Judge from the text only. Random order: stop anywhere, 20 at a time is fine.",
+      "schema_url": "data/arrests-core-80/schema.json",
+      "items_url": "data/arrests-core-80/items.json",
+      "tier": "core"
+    },
+    {
+      "id": "arrests-pairs-40",
+      "name": "4 · Arrests: same person and same case? (40 pairs, ~40 min)",
+      "project": "arrests",
+      "description": "Two reports per card, A above B. Same person and same criminal case, or not. Judge from the texts only. Random order: stop anywhere.",
+      "schema_url": "data/arrests-pairs-40/schema.json",
+      "items_url": "data/arrests-pairs-40/items.json",
+      "tier": "core"
     }
   ]
 }

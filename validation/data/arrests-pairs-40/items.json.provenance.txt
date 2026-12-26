@@ -1,0 +1,12 @@
+items.json (ARR-PAIRS, task id arrests-pairs-40)
+built: 2026-12-26 11:48:08 CST
+script: eventsData/validation/ARR-PAIRS_stage_2026-12-26/01_build.R (+ ARR-CORE stage 00_fetch_text.R)
+pair cards: DSR-4 reads_scored.csv md5 df87ce0b701a626fa5df73fcc7cf73fb
+texts from: FROZEN_arrests_master_2026-12-26.Rdata md5 337a219764f2c49c1a2eec5f7bce434c
+seed: 20261227
+joined pairs: 20 of 49
+near-miss n of N: A1_full_31_60 5/817; A2_full_61_90 3/504; A3_full_91_120 3/454; A4_bare_31_120 2/317; B_spelling 1/30; C_region 3/548; D_given_variant 1/21; E_bare_dropped 2/234
+items: 40  distinct ids: 40
+items.json md5: 95be1efe3064af6b71aae98c88452a12
+
+2026-12-26 (later): start box rewritten with Noah's rulings ARRRULE-1; items unchanged. Published to the app (sw v35).

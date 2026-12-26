@@ -1,0 +1,75 @@
+{
+ "task_id": "arrests-pairs-40",
+ "name": "Arrests: same person and same case? (40 pairs)",
+ "version": "2026-12-26",
+ "id_field": "pair_id",
+ "hide_empty": true,
+ "start": "Two reports, A above B. Are they about the same person AND the same criminal case?\nA later step of one case (charges, court, sentence) = Same. A new or additional case against the same person = Different.\nJudge this even if the person is not an official.\nWork from the two texts and dates; no searching. 'Can't tell' is a real answer.",
+ "display": [
+  {
+   "field": "head_A",
+   "label": "A",
+   "format": "tag"
+  },
+  {
+   "field": "report_A",
+   "label": "report A",
+   "format": "longtext"
+  },
+  {
+   "field": "link_A",
+   "label": "A link",
+   "format": "link"
+  },
+  {
+   "field": "head_B",
+   "label": "B",
+   "format": "tag"
+  },
+  {
+   "field": "report_B",
+   "label": "report B",
+   "format": "longtext"
+  },
+  {
+   "field": "link_B",
+   "label": "B link",
+   "format": "link"
+  }
+ ],
+ "validation": [
+  {
+   "field": "same_case",
+   "type": "enum",
+   "required": true,
+   "label": "Same person AND same criminal case? (a later step of one case counts as the same; a new case against the same person does not)",
+   "options": [
+    {
+     "value": "same",
+     "label": "Same",
+     "key": "1",
+     "tone": "good"
+    },
+    {
+     "value": "different",
+     "label": "Different",
+     "key": "2",
+     "tone": "bad"
+    },
+    {
+     "value": "cant",
+     "label": "Can't tell from the texts",
+     "key": "3",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "notes",
+   "label": "Notes (optional)",
+   "type": "textarea",
+   "placeholder": ""
+  }
+ ],
+ "admin_note": "Rulings ARRRULE-1 (Noah, 2026-12-26, five accepted as proposed) are in the start box; written before any card was coded."
+}
