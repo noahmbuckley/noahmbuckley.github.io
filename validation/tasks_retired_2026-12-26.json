@@ -1,0 +1,42 @@
+{
+  "retired_at": "2026-12-26",
+  "reason": "Review GOLDSTD (GOLDSTD-1 = a, D31BLIND-1 = a, Noah 12-26): replaced by blind random-sample decks. Record: _notes/gold_bank.md section 2-R. Data dirs kept.",
+  "tasks": [
+    {
+      "id": "disaster-D31-stated-date-41",
+      "name": "1 · Disaster dates: is the date the model found right? (27 cards left, ~50 min)",
+      "project": "disaster",
+      "description": "One disaster per card, the date a model read out of news coverage, and the news item it came from. Is it the exact day the disaster itself happened? If not, answer no and type the true date (the scorer works out near-misses from what you type). The 6 two-date cards are optional. The disaster paper dates 1,777 events this way. Details: _notes/gold_bank.md, LIVE #1.",
+      "schema_url": "data/disaster-D31-stated-date-41/schema.json",
+      "items_url": "data/disaster-D31-stated-date-41/items.json",
+      "tier": "core"
+    },
+    {
+      "id": "arrests-case-linkage-S1-24",
+      "name": "2 · Arrests: new case or follow-up? (21 cards left, ~25 min)",
+      "project": "arrestsPubOpinionPaper",
+      "description": "One news mention of an official detained, charged or tried. Is this the first report of the case, or a follow-up to an earlier one? \"Can't tell\" is a real answer. This decides which reports count as new arrests in the arrests paper. Details: _notes/gold_bank.md, LIVE #2.",
+      "schema_url": "data/arrests-case-linkage-S1-24/schema.json",
+      "items_url": "data/arrests-case-linkage-S1-24/items.json",
+      "tier": "core"
+    },
+    {
+      "id": "arrests-crime-type-subset35",
+      "name": "3 · Optional — arrests: what kind of crime? (35 cards, ~8 min)",
+      "project": "arrestsPubOpinionPaper",
+      "description": "Short cards: crime type, was the person in office, is it corruption. Details: _notes/gold_bank.md, LIVE #4.",
+      "schema_url": "data/arrests-crime-type-subset35/schema.json",
+      "items_url": "data/arrests-crime-type-subset35/items.json",
+      "tier": "optional"
+    },
+    {
+      "id": "disaster-event-reality-31",
+      "name": "4 · Optional — disasters: did this event really happen? (31 cards, ~12 min)",
+      "project": "disaster",
+      "description": "Short cards on weakly confirmed disaster events. Details: _notes/gold_bank.md, LIVE #5.",
+      "schema_url": "data/disaster-event-reality-31/schema.json",
+      "items_url": "data/disaster-event-reality-31/items.json",
+      "tier": "optional"
+    }
+  ]
+}

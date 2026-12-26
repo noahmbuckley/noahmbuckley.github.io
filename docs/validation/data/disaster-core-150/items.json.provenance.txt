@@ -1,0 +1,17 @@
+# Provenance for items.json (deck disaster-core-150, staged, not published)
+script     : disaster/validation/DIS-CORE_stage_2026-12-26/01_draw_and_build.R
+timestamp  : 2026-12-26 11:28:49
+R_version  : R version 4.6.0 (2026-04-24)
+seed       : 20261226 (set once; draw order R, T, C, shuffle)
+strata     : R 100 of 4235 | T 30 of 442 | C 20 of 301
+inputs (md5):
+  08a53661c612a332bff85700ddad0d9f disaster/data/processed/disasters_master_PINNED_prereg_4235_20260506_DEATHFIX1.Rdata
+  dd1ca3621d3e6e1bbfc94652b785beba disaster/data/processed/disasters_master_v3.Rdata
+  077f5a93f8dd434b3b165439b34ec472 disaster/data/processed/verification/all_handcoded.csv
+  a95030b39a0c02600e1378429211bffb disaster/code/22_layer2_llm_filter.py
+  704276e1d8761d4510821645e5b88b75 _crosswalks/region_crosswalk_master.csv
+  6cda4df61acf52832dfcf1111231951c /Users/noahbuckley/Dropbox/_validation_exports/validation_disaster-sample-B_2026-05-12.json
+  4bb14fbf19a3f4b10ea1c14f21a1fb36 /Users/noahbuckley/Dropbox/_validation_exports/validation_disaster-sample-E_2026-05-17.json
+  007decc294aba99309a02ed7feb281c8 /Users/noahbuckley/Dropbox/_validation_exports/validation_disaster-spot-check_2026-05-08.json
+
+2026-12-26 (later): start box rewritten with Noah's eleven boundary rulings (DISRULE-1, all accepted as proposed); items unchanged. Published to the app as disaster-core-150 (sw v33).

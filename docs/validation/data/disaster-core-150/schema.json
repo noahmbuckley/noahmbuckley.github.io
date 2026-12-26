@@ -1,0 +1,149 @@
+{
+ "task_id": "disaster-core-150",
+ "name": "Disaster events: blind random sample (150 cards)",
+ "version": "2026-12-26",
+ "id_field": "item_id",
+ "start": "You see a region, a month and one item from a Russian regional news digest. Judge from this text only. No searching.\nQUESTION: is this one specific disaster or accident, meaning nature or negligence caused significant collective harm in a place?\nYES: floods, wildfires, storms; industrial, mining, transport accidents; building collapses; fires and gas explosions; mass poisonings; contamination. Also: an explosion with no stated cause; a military ACCIDENT (barracks collapse, army truck crash); a specific local outbreak or quarantine (covid included); a utility failure with a physical cause; an emergency regime declared for a named hazard; property-only fire or collapse in a public building or hitting many households.\nNO: armed attacks, terrorism, deliberate arson, riots, combat; suicide; a one-victim private accident (one death in a house fire or one-car crash); property damage to one private property; court cases, investigations, aid or other aftermath of an earlier incident; no incident at all (threats, rankings, laws, debts, inspections, announcements); utility cut-offs over debt; general covid case counts; animal die-offs and livestock epidemics.\nBorderline = the text does not let you place it. If Yes, also rate seriousness and preventability.",
+ "instructions": "DEFINITION, quoted from the paper: \"The set includes natural disasters (floods, wildfires, storms), industrial and mining accidents, infrastructure failures (building collapses, heating outages), transport disasters, fires, gas explosions, mass poisonings and environmental contamination: any event in which nature or negligence caused significant collective harm in a place.\"\n\nALSO FROM THE PAPER (appendix): the filters removed these recurring false positives: \"court sentences and investigations of earlier incidents, animal die-offs and livestock epidemics, announcements and inspections, individual crimes, military incidents.\"\n\nSERIOUSNESS: take the highest level the event clearly reaches. If torn between two, take the lower one.\n\nPREVENTABILITY: could the government plausibly have prevented or limited this, judging from the event itself and not from how people reacted?\n\n'Can't tell from the text' is fine on either.",
+ "display": [
+  {
+   "field": "card_label",
+   "label": "card",
+   "format": "tag"
+  },
+  {
+   "field": "region",
+   "label": "region",
+   "format": "compact"
+  },
+  {
+   "field": "when",
+   "label": "month",
+   "format": "compact"
+  },
+  {
+   "field": "eventdesc",
+   "label": "digest text (RU)",
+   "format": "longtext"
+  }
+ ],
+ "validation": [
+  {
+   "field": "is_disaster",
+   "label": "Is this one specific disaster or accident?",
+   "type": "enum",
+   "required": true,
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes",
+     "key": "1",
+     "tone": "good"
+    },
+    {
+     "value": "no",
+     "label": "No",
+     "key": "2",
+     "tone": "bad"
+    },
+    {
+     "value": "borderline",
+     "label": "Borderline or can't tell",
+     "key": "3",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "severity",
+   "label": "How serious?",
+   "type": "enum",
+   "show_if": {
+    "is_disaster": [
+     "yes"
+    ]
+   },
+   "options": [
+    {
+     "value": "high",
+     "label": "High: 10+ dead, or 1,000+ evacuated, or emergency regime 3+ days, or structure failure hitting 5,000+ for over a day, or 20+ poisoned",
+     "key": "4",
+     "tone": "neutral"
+    },
+    {
+     "value": "medium",
+     "label": "Medium: 1-9 dead, or serious damage to several buildings, or a shorter emergency regime, or hundreds without essential services",
+     "key": "5",
+     "tone": "neutral"
+    },
+    {
+     "value": "low",
+     "label": "Low: no deaths but real material harm; 500 or fewer affected, minor damage, or precautionary closure / temporary disruption",
+     "key": "6",
+     "tone": "neutral"
+    },
+    {
+     "value": "none",
+     "label": "None: no actual harm (announcement, proposal, near miss, threat, inspection only)",
+     "key": "7",
+     "tone": "neutral"
+    },
+    {
+     "value": "cant_tell",
+     "label": "Can't tell from the text",
+     "key": "8",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "preventable",
+   "label": "Could the authorities plausibly have prevented or limited it?",
+   "type": "enum",
+   "show_if": {
+    "is_disaster": [
+     "yes"
+    ]
+   },
+   "options": [
+    {
+     "value": "high",
+     "label": "Clearly yes: infrastructure or regulatory failure, or corruption (collapse from code violations, unmaintained heating pipes)",
+     "key": "q",
+     "tone": "neutral"
+    },
+    {
+     "value": "medium",
+     "label": "Partly: government should have regulated, but the direct cause is partly private (mine with documented violations, fire at a private plant)",
+     "key": "w",
+     "tone": "neutral"
+    },
+    {
+     "value": "low",
+     "label": "Hardly: mainly natural or accidental, weak regulatory link (earthquake, plane crash, one-driver road crash, storm)",
+     "key": "e",
+     "tone": "neutral"
+    },
+    {
+     "value": "none",
+     "label": "Not at all: clearly unforeseeable, act of God (meteorite, weather beyond the historical range)",
+     "key": "r",
+     "tone": "neutral"
+    },
+    {
+     "value": "cant_tell",
+     "label": "Can't tell from the text",
+     "key": "t",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "notes",
+   "label": "Notes (optional)",
+   "type": "textarea",
+   "placeholder": ""
+  }
+ ],
+ "admin_note": "Boundary rulings DISRULE-1 (Noah, 2026-12-26, eleven kinds) are in the start box; written before any card was coded."
+}
