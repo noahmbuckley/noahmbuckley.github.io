@@ -1,0 +1,14 @@
+items.json (PRO-CORE, task id protests-core-100)
+built: 2026-12-26 12:26:59 CST
+script: eventsData/protestData/validation/PRO-CORE_stage_2026-12-26/01_build.R (+ 00_fetch_text.R)
+frame: FROZEN_protests_master_v2_2026-12-26.Rdata md5 bc1274551529d08a4b652c8fbec93cdd events 25441
+records (member texts): FROZEN_records_2026-12-26.rds md5 142a58724b5c1dbbd1ea9e8a8dc34095 rows 31208
+member map: master column dup_event_ids
+LaRuPED-primary events left out of the frame: 1481 ; frame: 23960
+seed: 20261228
+N by primary source: activatica 8475, kasparov 8928, fpp 4954, namarsh 1181, telegram_v2 422
+n by primary source: activatica 40, kasparov 30, fpp 15, namarsh 8, telegram_v2 7
+items: 100  distinct ids: 100
+items.json md5: eece6610ad6bf56e55fc3bcaa7094b37
+2026-12-27: Q1 answer set and start box changed on Noah's ruling PRORULE-1, before any card was coded. items.json unchanged.
+Nothing is dropped from the protest master. A 'regular street protest' flag versus the two strike types in the master is a later change needing its own go from Noah.

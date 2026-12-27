@@ -5,7 +5,7 @@
      - activate: precache all task data listed in tasks.json (best effort)
      - fetch:    cache-first for our scope; network falls back to cache
    ============================================================= */
-const VERSION = 'v35-2026-12-26c';
+const VERSION = 'v36-2026-12-27';
 const SHELL_CACHE = 'shell-' + VERSION;
 const DATA_CACHE  = 'data-'  + VERSION;
 // Task images (data/<task>/img/*): separate, UNVERSIONED cache so a VERSION bump does not

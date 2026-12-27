@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "tasks": [
     {
       "id": "disaster-core-150",
@@ -36,6 +36,15 @@
       "description": "Two reports per card, A above B. Same person and same criminal case, or not. Judge from the texts only. Random order: stop anywhere.",
       "schema_url": "data/arrests-pairs-40/schema.json",
       "items_url": "data/arrests-pairs-40/items.json",
+      "tier": "core"
+    },
+    {
+      "id": "protests-core-100",
+      "name": "5 · Protests: did this street protest take place? (100 cards, ~70 min)",
+      "project": "protests",
+      "description": "One event per card with its source text. Did an in-person protest take place; if yes, are the day and region right. Hunger strikes and labour strikes without a street action have their own answers. Judge from the card only. Random order: stop anywhere, 20 at a time is fine.",
+      "schema_url": "data/protests-core-100/schema.json",
+      "items_url": "data/protests-core-100/items.json",
       "tier": "core"
     }
   ]

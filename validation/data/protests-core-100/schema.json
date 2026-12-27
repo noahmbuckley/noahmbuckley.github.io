@@ -1,0 +1,671 @@
+{
+ "task_id": "protests-core-100",
+ "name": "Protests: blind random sample of events (100 cards)",
+ "version": "2026-12-27",
+ "admin_note": "Coding rulings PRORULE-1 (Noah, 2026-12-27) are in the start box and the Q1 answers; written before any card was coded.",
+ "id_field": "card_id",
+ "hide_empty": true,
+ "start": "Judge from the card only.\nYes = an in-person protest action that took place, in one place on one day. A solo picket counts. Stickers, online action, individual statements and court attendance do not.\nAlso Yes: a public symbolic action with a protest message (candles, living chain, mourning clothes, protest concert or singing); an outdoor gathering of residents with demands; a motorcade; a pro-government picket or rally; an action known only from a later fine, court or police case, if the text says it took place.\nNo: a clean-up day with no protest framing; a delegation or meeting in an official's office; a signature drive only; lone leafleting; only announced or planned; outside Russia.\nHunger strike or labour strike with no public street action: choose that answer. With a street action: Yes.\nSeveral places or actions in one text: judge the one matching the card's region and date.\nDay question: if the text names no day, answer \"Can't tell\", even if the publication date matches the card's date. Words like \"today\" or \"yesterday\" count as naming a day.",
+ "display": [
+  {
+   "field": "date",
+   "label": "dataset's date",
+   "format": "compact"
+  },
+  {
+   "field": "region",
+   "label": "dataset's region",
+   "format": "compact"
+  },
+  {
+   "field": "head_1",
+   "label": "text 1",
+   "format": "tag"
+  },
+  {
+   "field": "report_1",
+   "label": "text 1 (RU)",
+   "format": "longtext"
+  },
+  {
+   "field": "link_1",
+   "label": "link 1",
+   "format": "link"
+  },
+  {
+   "field": "head_2",
+   "label": "text 2",
+   "format": "tag"
+  },
+  {
+   "field": "report_2",
+   "label": "text 2 (RU)",
+   "format": "longtext"
+  },
+  {
+   "field": "link_2",
+   "label": "link 2",
+   "format": "link"
+  },
+  {
+   "field": "head_3",
+   "label": "text 3",
+   "format": "tag"
+  },
+  {
+   "field": "report_3",
+   "label": "text 3 (RU)",
+   "format": "longtext"
+  },
+  {
+   "field": "link_3",
+   "label": "link 3",
+   "format": "link"
+  }
+ ],
+ "validation": [
+  {
+   "field": "protest",
+   "label": "Does this describe a street protest that actually took place?",
+   "type": "enum",
+   "required": true,
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes",
+     "key": "1",
+     "tone": "good"
+    },
+    {
+     "value": "no",
+     "label": "No",
+     "key": "2",
+     "tone": "bad"
+    },
+    {
+     "value": "borderline",
+     "label": "Borderline or can't tell",
+     "key": "3",
+     "tone": "warn"
+    },
+    {
+     "value": "hunger_strike",
+     "label": "Hunger strike, no street action",
+     "key": "4",
+     "tone": "neutral"
+    },
+    {
+     "value": "labour_strike",
+     "label": "Labour strike, no street action",
+     "key": "5",
+     "tone": "neutral"
+    }
+   ]
+  },
+  {
+   "field": "date_ok",
+   "label": "The dataset dates it as shown on the card. Is that the day it happened?",
+   "type": "enum",
+   "show_if": {
+    "protest": [
+     "yes"
+    ]
+   },
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes",
+     "key": "q",
+     "tone": "good"
+    },
+    {
+     "value": "off13",
+     "label": "Off by 1–3 days",
+     "key": "w",
+     "tone": "warn"
+    },
+    {
+     "value": "more",
+     "label": "Wrong by more",
+     "key": "e",
+     "tone": "bad"
+    },
+    {
+     "value": "cant",
+     "label": "Can't tell from the text",
+     "key": "r",
+     "tone": "neutral"
+    }
+   ]
+  },
+  {
+   "field": "right_date",
+   "label": "Right date, if you can give it (optional)",
+   "type": "text",
+   "show_if": {
+    "protest": [
+     "yes"
+    ],
+    "date_ok": [
+     "off13",
+     "more"
+    ]
+   },
+   "placeholder": ""
+  },
+  {
+   "field": "region_ok",
+   "label": "The dataset places it in the region shown on the card. Is that where it happened?",
+   "type": "enum",
+   "show_if": {
+    "protest": [
+     "yes"
+    ]
+   },
+   "options": [
+    {
+     "value": "yes",
+     "label": "Yes",
+     "key": "a",
+     "tone": "good"
+    },
+    {
+     "value": "no",
+     "label": "No",
+     "key": "s",
+     "tone": "bad"
+    },
+    {
+     "value": "cant",
+     "label": "Can't tell",
+     "key": "d",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "right_region",
+   "label": "Right region (optional)",
+   "type": "text",
+   "show_if": {
+    "protest": [
+     "yes"
+    ],
+    "region_ok": [
+     "no"
+    ]
+   },
+   "placeholder": ""
+  },
+  {
+   "field": "notes",
+   "label": "Notes (optional)",
+   "type": "textarea",
+   "placeholder": ""
+  }
+ ],
+ "validation_by_variant": {
+  "day": [
+   {
+    "field": "protest",
+    "label": "Does this describe a street protest that actually took place?",
+    "type": "enum",
+    "required": true,
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "1",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No",
+      "key": "2",
+      "tone": "bad"
+     },
+     {
+      "value": "borderline",
+      "label": "Borderline or can't tell",
+      "key": "3",
+      "tone": "warn"
+     },
+     {
+      "value": "hunger_strike",
+      "label": "Hunger strike, no street action",
+      "key": "4",
+      "tone": "neutral"
+     },
+     {
+      "value": "labour_strike",
+      "label": "Labour strike, no street action",
+      "key": "5",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "date_ok",
+    "label": "The dataset dates it as shown on the card. Is that the day it happened?",
+    "type": "enum",
+    "show_if": {
+     "protest": [
+      "yes"
+     ]
+    },
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "q",
+      "tone": "good"
+     },
+     {
+      "value": "off13",
+      "label": "Off by 1–3 days",
+      "key": "w",
+      "tone": "warn"
+     },
+     {
+      "value": "more",
+      "label": "Wrong by more",
+      "key": "e",
+      "tone": "bad"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell from the text",
+      "key": "r",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "right_date",
+    "label": "Right date, if you can give it (optional)",
+    "type": "text",
+    "show_if": {
+     "protest": [
+      "yes"
+     ],
+     "date_ok": [
+      "off13",
+      "more"
+     ]
+    },
+    "placeholder": ""
+   },
+   {
+    "field": "region_ok",
+    "label": "The dataset places it in the region shown on the card. Is that where it happened?",
+    "type": "enum",
+    "show_if": {
+     "protest": [
+      "yes"
+     ]
+    },
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "a",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No",
+      "key": "s",
+      "tone": "bad"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell",
+      "key": "d",
+      "tone": "warn"
+     }
+    ]
+   },
+   {
+    "field": "right_region",
+    "label": "Right region (optional)",
+    "type": "text",
+    "show_if": {
+     "protest": [
+      "yes"
+     ],
+     "region_ok": [
+      "no"
+     ]
+    },
+    "placeholder": ""
+   },
+   {
+    "field": "notes",
+    "label": "Notes (optional)",
+    "type": "textarea",
+    "placeholder": ""
+   }
+  ],
+  "month": [
+   {
+    "field": "protest",
+    "label": "Does this describe a street protest that actually took place?",
+    "type": "enum",
+    "required": true,
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "1",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No",
+      "key": "2",
+      "tone": "bad"
+     },
+     {
+      "value": "borderline",
+      "label": "Borderline or can't tell",
+      "key": "3",
+      "tone": "warn"
+     },
+     {
+      "value": "hunger_strike",
+      "label": "Hunger strike, no street action",
+      "key": "4",
+      "tone": "neutral"
+     },
+     {
+      "value": "labour_strike",
+      "label": "Labour strike, no street action",
+      "key": "5",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "month_ok",
+    "label": "The dataset dates it to the month shown on the card. Is that the month it happened?",
+    "type": "enum",
+    "show_if": {
+     "protest": [
+      "yes"
+     ]
+    },
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "q",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No, another month",
+      "key": "e",
+      "tone": "bad"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell from the text",
+      "key": "r",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "right_date",
+    "label": "Right month, if you can give it (optional)",
+    "type": "text",
+    "show_if": {
+     "protest": [
+      "yes"
+     ],
+     "month_ok": [
+      "no"
+     ]
+    },
+    "placeholder": ""
+   },
+   {
+    "field": "region_ok",
+    "label": "The dataset places it in the region shown on the card. Is that where it happened?",
+    "type": "enum",
+    "show_if": {
+     "protest": [
+      "yes"
+     ]
+    },
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "a",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No",
+      "key": "s",
+      "tone": "bad"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell",
+      "key": "d",
+      "tone": "warn"
+     }
+    ]
+   },
+   {
+    "field": "right_region",
+    "label": "Right region (optional)",
+    "type": "text",
+    "show_if": {
+     "protest": [
+      "yes"
+     ],
+     "region_ok": [
+      "no"
+     ]
+    },
+    "placeholder": ""
+   },
+   {
+    "field": "notes",
+    "label": "Notes (optional)",
+    "type": "textarea",
+    "placeholder": ""
+   }
+  ],
+  "noregion": [
+   {
+    "field": "protest",
+    "label": "Does this describe a street protest that actually took place?",
+    "type": "enum",
+    "required": true,
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "1",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No",
+      "key": "2",
+      "tone": "bad"
+     },
+     {
+      "value": "borderline",
+      "label": "Borderline or can't tell",
+      "key": "3",
+      "tone": "warn"
+     },
+     {
+      "value": "hunger_strike",
+      "label": "Hunger strike, no street action",
+      "key": "4",
+      "tone": "neutral"
+     },
+     {
+      "value": "labour_strike",
+      "label": "Labour strike, no street action",
+      "key": "5",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "date_ok",
+    "label": "The dataset dates it as shown on the card. Is that the day it happened?",
+    "type": "enum",
+    "show_if": {
+     "protest": [
+      "yes"
+     ]
+    },
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "q",
+      "tone": "good"
+     },
+     {
+      "value": "off13",
+      "label": "Off by 1–3 days",
+      "key": "w",
+      "tone": "warn"
+     },
+     {
+      "value": "more",
+      "label": "Wrong by more",
+      "key": "e",
+      "tone": "bad"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell from the text",
+      "key": "r",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "right_date",
+    "label": "Right date, if you can give it (optional)",
+    "type": "text",
+    "show_if": {
+     "protest": [
+      "yes"
+     ],
+     "date_ok": [
+      "off13",
+      "more"
+     ]
+    },
+    "placeholder": ""
+   },
+   {
+    "field": "notes",
+    "label": "Notes (optional)",
+    "type": "textarea",
+    "placeholder": ""
+   }
+  ],
+  "month_noregion": [
+   {
+    "field": "protest",
+    "label": "Does this describe a street protest that actually took place?",
+    "type": "enum",
+    "required": true,
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "1",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No",
+      "key": "2",
+      "tone": "bad"
+     },
+     {
+      "value": "borderline",
+      "label": "Borderline or can't tell",
+      "key": "3",
+      "tone": "warn"
+     },
+     {
+      "value": "hunger_strike",
+      "label": "Hunger strike, no street action",
+      "key": "4",
+      "tone": "neutral"
+     },
+     {
+      "value": "labour_strike",
+      "label": "Labour strike, no street action",
+      "key": "5",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "month_ok",
+    "label": "The dataset dates it to the month shown on the card. Is that the month it happened?",
+    "type": "enum",
+    "show_if": {
+     "protest": [
+      "yes"
+     ]
+    },
+    "options": [
+     {
+      "value": "yes",
+      "label": "Yes",
+      "key": "q",
+      "tone": "good"
+     },
+     {
+      "value": "no",
+      "label": "No, another month",
+      "key": "e",
+      "tone": "bad"
+     },
+     {
+      "value": "cant",
+      "label": "Can't tell from the text",
+      "key": "r",
+      "tone": "neutral"
+     }
+    ]
+   },
+   {
+    "field": "right_date",
+    "label": "Right month, if you can give it (optional)",
+    "type": "text",
+    "show_if": {
+     "protest": [
+      "yes"
+     ],
+     "month_ok": [
+      "no"
+     ]
+    },
+    "placeholder": ""
+   },
+   {
+    "field": "notes",
+    "label": "Notes (optional)",
+    "type": "textarea",
+    "placeholder": ""
+   }
+  ]
+ }
+}
