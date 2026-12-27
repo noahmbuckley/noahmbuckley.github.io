@@ -1,0 +1,85 @@
+{
+ "task_id": "protests-pairs-50",
+ "name": "Protests: same event? (50 pairs)",
+ "version": "2026-12-26",
+ "id_field": "pair_id",
+ "hide_empty": true,
+ "start": "WHY: the protest file is built from several sources, and a rule decides when two reports are the same event and should be counted once. These cards show pairs of reports from the same region, a few days apart at most; your answers tell us how often that rule gets it right and how often it misses a duplicate.\nEach card: report A above report B. QUESTION: are they about the same protest event (same action, same place, same day)?\nTwo reports of one rally = Same. The same campaign on different days or in different cities = Different. Can't tell is a real answer.\nJudge from the two texts, their dates and places; no searching.",
+ "display": [
+  {
+   "field": "head_A",
+   "label": "A",
+   "format": "tag"
+  },
+  {
+   "field": "rec_A",
+   "label": "A recorded date and place",
+   "format": "compact"
+  },
+  {
+   "field": "report_A",
+   "label": "report A",
+   "format": "longtext"
+  },
+  {
+   "field": "link_A",
+   "label": "A link",
+   "format": "link"
+  },
+  {
+   "field": "head_B",
+   "label": "B",
+   "format": "tag"
+  },
+  {
+   "field": "rec_B",
+   "label": "B recorded date and place",
+   "format": "compact"
+  },
+  {
+   "field": "report_B",
+   "label": "report B",
+   "format": "longtext"
+  },
+  {
+   "field": "link_B",
+   "label": "B link",
+   "format": "link"
+  }
+ ],
+ "validation": [
+  {
+   "field": "same_event",
+   "type": "enum",
+   "required": true,
+   "label": "Are these two reports about the same protest event (same action, same place, same day)?",
+   "options": [
+    {
+     "value": "same",
+     "label": "Same",
+     "key": "1",
+     "tone": "good"
+    },
+    {
+     "value": "different",
+     "label": "Different",
+     "key": "2",
+     "tone": "bad"
+    },
+    {
+     "value": "cant",
+     "label": "Can't tell from the texts",
+     "key": "3",
+     "tone": "warn"
+    }
+   ]
+  },
+  {
+   "field": "notes",
+   "label": "Notes (optional)",
+   "type": "textarea",
+   "placeholder": ""
+  }
+ ],
+ "admin_note": "PROPAIR-1 = a (Noah 12-27): these 50 are a human check on two model readers, who read these plus about 250 more fresh pairs; the missed-duplicate figure is reported as model-read with the human agreement rate beside it. Model labels are sealed from the coder."
+}

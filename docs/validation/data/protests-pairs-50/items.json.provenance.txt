@@ -1,0 +1,16 @@
+items.json (PRO-PAIRS, task id protests-pairs-50)
+built: 2026-12-26 12:31:44 CST
+script: eventsData/protestData/validation/PRO-PAIRS_stage_2026-12-26/01_build.R (+ PRO-CORE stage 00_fetch_text.R)
+frame: FROZEN_protests_master_v2_2026-12-26.Rdata md5 bc1274551529d08a4b652c8fbec93cdd
+records: FROZEN_records_2026-12-26.rds md5 142a58724b5c1dbbd1ea9e8a8dc34095
+seed: 20261228 ; window days: 3 ; month-dated records included: FALSE
+apart pairs stratified by text-similarity band x date gap (similarity and band are in KEY_SEALED.csv only)
+similarity cutpoints (95th, 99th percentile): 0.1651, 0.2699
+replaces the first draw of the same day (strata: date gap x shared source), redrawn before any card was coded, to put more cards on likely matches (the first draw expected about 2 Same among 35); old files in first_draw_replaced_2026-12-26/
+merged pairs in frame: 2146 ; same-article merged pairs outside it: 3606
+n of N by stratum (N after removing labelled pairs): merged 15/2065; apart_top1_1to3d 7/177; apart_top1_sameday 8/183; apart_next4_1to3d 5/615; apart_next4_sameday 7/818; apart_rest_1to3d 6/26314; apart_rest_sameday 2/8608
+labelled pairs removed from frame: 363 of which in 200-pair hold-out: 146
+items: 50  distinct ids: 50
+items.json md5: 46ad5723a8f9ef3fd1b23ac0436908f3
+
+2026-12-27: PROPAIR-1 = a (Noah). Start box rewritten in plain words; items unchanged. Published (sw v37). Model read of these 50 plus about 250 more fresh pairs still to run.

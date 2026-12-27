@@ -46,6 +46,15 @@
       "schema_url": "data/protests-core-100/schema.json",
       "items_url": "data/protests-core-100/items.json",
       "tier": "core"
+    },
+    {
+      "id": "protests-pairs-50",
+      "name": "6 · Protests: are these two reports the same event? (50 pairs, ~35 min)",
+      "project": "protests",
+      "description": "Two reports per card, A above B, from the same region a few days apart at most. Same protest event or different? This checks the rule that merges duplicate reports. Judge from the texts only. Random order: stop anywhere.",
+      "schema_url": "data/protests-pairs-50/schema.json",
+      "items_url": "data/protests-pairs-50/items.json",
+      "tier": "core"
     }
   ]
 }
